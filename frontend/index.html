@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubFlow</title>
+  <link rel="stylesheet" href="/css/main.css?v=16" />
+  <link rel="stylesheet" href="/css/lyrics.css?v=16" />
+  <link rel="stylesheet" href="/css/panel.css?v=16" />
+  <link rel="stylesheet" href="/css/dict-popup.css?v=16" />
+  <link rel="stylesheet" href="/css/history.css?v=16" />
+</head>
+<body>
+
+<!-- ── Top Bar ──────────────────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="logo">SubFlow</span>
+  </div>
+  <nav class="mode-tabs">
+    <button class="tab-btn active" data-mode="realtime">Real-time</button>
+    <button class="tab-btn" data-mode="file">File</button>
+  </nav>
+  <div class="topbar-right">
+    <button class="translate-toggle-btn active" id="translate-toggle-btn" title="Toggle translation">译</button>
+    <button class="icon-btn" id="settings-toggle" title="Settings">⚙</button>
+    <button class="icon-btn" id="theme-toggle" title="Toggle theme">◑</button>
+  </div>
+</header>
+
+<!-- ── Settings Drawer ─────────────────────────────────────────────────── -->
+<div class="settings-drawer" id="settings-drawer">
+  <div class="settings-inner">
+    <h3>Settings</h3>
+
+    <label class="settings-label">Difficulty Level
+      <div class="difficulty-row">
+        <span class="cefr-label a1">A1</span>
+        <input type="range" id="difficulty-slider" min="0" max="5" step="1" value="2" />
+        <span class="cefr-label c2">C2</span>
+      </div>
+      <span class="difficulty-value" id="difficulty-value">B1</span>
+    </label>
+
+    <label class="settings-label">Dictionary / 词典
+      <select id="dictionary-select">
+        <option value="en">English</option>
+        <option value="zh">中英</option>
+      </select>
+    </label>
+
+  </div>
+</div>
+
+<!-- ── Main Content ─────────────────────────────────────────────────────── -->
+<main class="main-content">
+
+  <!-- History Panel (Left) -->
+  <aside class="history-panel" id="history-panel">
+    <div class="history-panel-header">
+      <span class="history-panel-title">History</span>
+    </div>
+    <div class="history-panel-body" id="history-panel-body">
+      <div id="history-list"></div>
+    </div>
+  </aside>
+  <button class="history-toggle" id="history-toggle" title="Toggle history">◂</button>
+  <div class="history-backdrop" id="history-backdrop"></div>
+
+  <!-- Subtitle Area -->
+  <section class="subtitle-section" id="subtitle-section">
+
+    <!-- Real-time overlay -->
+    <div class="realtime-overlay" id="realtime-overlay">
+      <div class="mic-controls">
+        <button class="mic-btn" id="mic-toggle" title="Toggle microphone">
+          <span class="mic-icon" id="mic-icon">🎙</span>
+        </button>
+        <select class="mic-select" id="mic-device-select">
+          <option value="">Default mic</option>
+        </select>
+      </div>
+      <div class="record-controls">
+        <button class="record-btn" id="record-toggle" title="开始录制">⏺</button>
+        <button class="record-stop-btn" id="record-stop" title="停止并保存" style="display:none">⏹</button>
+        <span class="record-timer" id="record-timer" style="display:none">0:00</span>
+      </div>
+      <div class="status-indicator" id="status-indicator">
+        <span class="pulse-dot"></span>
+        <span id="status-text">Connecting…</span>
+      </div>
+    </div>
+
+    <!-- File upload overlay (shown when file mode, no file loaded) -->
+    <div class="upload-overlay" id="upload-overlay" style="display:none">
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-icon">⬆</div>
+        <p>Drop audio / video file here</p>
+        <p class="drop-sub">or</p>
+        <label class="file-pick-btn">
+          Choose File
+          <input type="file" id="file-input" accept="audio/*,video/*" style="display:none" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Transcription progress overlay -->
+    <div class="progress-overlay" id="progress-overlay" style="display:none">
+      <div class="progress-box">
+        <p id="progress-label">Transcribing…</p>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <span id="progress-pct">0%</span>
+      </div>
+    </div>
+
+    <!-- Lyrics container -->
+    <div class="lyrics-container" id="lyrics-container">
+      <div class="lyrics-scroll-wrapper" id="lyrics-scroll-wrapper">
+        <!-- .lyrics-line elements injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Vocabulary Panel -->
+  <aside class="vocab-panel" id="vocab-panel">
+    <div class="panel-header">
+      <span class="panel-title">Keywords</span>
+      <span class="panel-subtitle" id="panel-subtitle">above your level</span>
+    </div>
+    <div class="panel-body" id="panel-body">
+      <!-- Placeholder cards -->
+      <div class="keyword-card placeholder-card">
+        <div class="kw-word">ephemeral <span class="cefr-badge c1">C1</span></div>
+        <div class="kw-def">lasting only a short time</div>
+      </div>
+      <div class="keyword-card placeholder-card">
+        <div class="kw-word">ubiquitous <span class="cefr-badge c2">C2</span></div>
+        <div class="kw-def">present, appearing, or found everywhere</div>
+      </div>
+      <div class="keyword-card placeholder-card">
+        <div class="kw-word">eloquent <span class="cefr-badge b2">B2</span></div>
+        <div class="kw-def">fluent or persuasive in speaking or writing</div>
+      </div>
+      <div class="keyword-card placeholder-card">
+        <div class="kw-word">meticulous <span class="cefr-badge c1">C1</span></div>
+        <div class="kw-def">showing great attention to detail</div>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ── Bottom Bar ──────────────────────────────────────────────────────── -->
+<footer class="bottom-bar" id="bottom-bar" style="display:none">
+
+  <!-- File player controls -->
+  <div class="player-controls" id="player-controls">
+    <button class="play-btn" id="play-btn" title="Play / Pause">▶</button>
+    <div class="progress-track" id="seek-track">
+      <div class="progress-played" id="seek-played"></div>
+      <div class="progress-thumb" id="seek-thumb"></div>
+    </div>
+    <span class="time-display" id="time-display">0:00 / 0:00</span>
+    <audio id="audio-player" style="display:none"></audio>
+  </div>
+
+  <!-- Mobile-only vocab toggle -->
+  <div class="bottom-bar-extras">
+    <button class="vocab-toggle-btn" id="vocab-toggle-btn" title="Toggle keywords">Keywords ▴</button>
+  </div>
+
+</footer>
+
+<script type="module" src="/js/app.js?v=16"></script>
+</body>
+</html>

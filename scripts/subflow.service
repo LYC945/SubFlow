@@ -1,0 +1,24 @@
+[Unit]
+Description=SubFlow ASR Server
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=frank
+WorkingDirectory=/home/frank/Projects/myasr
+ExecStart=/home/frank/Projects/myasr/scripts/start.sh
+Restart=on-failure
+RestartSec=5
+Environment=HOME=/home/frank
+
+# GPU access
+SupplementaryGroups=video render
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=subflow
+
+[Install]
+WantedBy=multi-user.target

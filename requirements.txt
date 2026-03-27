@@ -1,0 +1,19 @@
+faster-whisper>=1.0.0
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+websockets>=12.0
+sounddevice>=0.4.6
+numpy>=1.24.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-multipart>=0.0.6
+aiofiles>=23.0.0
+nvidia-cublas-cu12>=12.4.0; platform_system == "Linux"
+# Phase 2: NLP + vocabulary
+spacy>=3.7.0
+cefrpy>=1.0.0
+nltk>=3.8.0
+# WhisperX (batched inference + forced alignment)
+whisperx
+# Translation (EN → ZH)
+deep-translator>=1.11.0
